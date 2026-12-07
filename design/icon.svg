@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Chief of Stuff app icon (2026-11-28): the app's checked checkbox, mint on graphite, with the app's soft mint glow. Full-bleed: iOS/PWA round the corners. -->
+  <defs><radialGradient id="g" cx="0.22" cy="-0.04" r="0.75"><stop offset="0" stop-color="#3ee6c1" stop-opacity="0.16"/><stop offset="1" stop-color="#3ee6c1" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1024" height="1024" fill="#141518"/>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <circle cx="512" cy="512" r="300" fill="#3ee6c1"/><path d="M372 522 L468 618 L660 418" fill="none" stroke="#04120f" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

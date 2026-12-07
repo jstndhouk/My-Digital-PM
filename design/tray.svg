@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Menu-bar template: black disc with the check cut out (macOS tints it). -->
+  <defs><mask id="m"><rect width="1024" height="1024" fill="#fff"/><path d="M325 525 L455 655 L715 385" fill="none" stroke="#000" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
+  <circle cx="512" cy="512" r="420" fill="#000" mask="url(#m)"/>
+</svg>

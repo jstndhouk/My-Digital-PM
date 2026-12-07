@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+/*
+  Design tokens: "Graphite + glass" (see the Chief of Stuff design system artifact).
+  Calm graphite surfaces, one mint signal colour, solid cards, frosted glass only on
+  floating layers, one soft mint glow at the top. Dark is the default; light follows the
+  system unless Settings picks one (html[data-theme]).
+  Raw values live in --cos-* below; Tailwind classes (bg-surface, text-muted…) point at them.
+  Never hard-code hex colours in components.
+*/
+:root {
+  --cos-canvas: #0b0c0e;
+  --cos-surface: #141518;
+  --cos-surface-2: #1b1d21;
+  --cos-surface-3: #24272c;
+  --cos-line: #24262b;
+  --cos-line-control: #6b7079;
+  --cos-ink: #edeef0;
+  --cos-muted: #a3a7af;
+  --cos-dim: #868b94;
+  --cos-accent: #3ee6c1;
+  --cos-on-accent: #04120f;
+  --cos-accent-soft: #0e2823;
+  --cos-iris: #a78bfa;
+  --cos-prio-high: #ff6b6b;
+  --cos-prio-med: #f5b83d;
+  --cos-prio-low: #5ba8ff;
+  --cos-blocked: #ff9f43;
+  --cos-rain: #6cb8ff;
+  --cos-danger: #ff6b7a;
+  --cos-scrim: rgb(0 0 0 / 0.55);
+  --cos-glass: rgb(22 24 28 / 0.72);
+  --cos-glass-line: rgb(255 255 255 / 0.09);
+  --cos-glass-sheen: rgb(255 255 255 / 0.06);
+  --cos-glow: rgb(62 230 193 / 0.11);
+  --cos-shadow-float: 0 16px 48px -12px rgb(0 0 0 / 0.75);
+  --cos-shadow-press: 0 1px 0 rgb(255 255 255 / 0.04) inset;
+  color-scheme: dark;
+}
+/* Light: chosen in Settings, or following the system when Settings says "System". */
+:root[data-theme='light'] {
+  --cos-canvas: #f6f6f3;
+  --cos-surface: #ffffff;
+  --cos-surface-2: #efefeb;
+  --cos-surface-3: #e5e5e0;
+  --cos-line: #e4e4df;
+  --cos-line-control: #84878e;
+  --cos-ink: #16171a;
+  --cos-muted: #585b63;
+  --cos-dim: #62656d;
+  --cos-accent: #0a7060;
+  --cos-on-accent: #ffffff;
+  --cos-accent-soft: #dcf3ed;
+  --cos-iris: #7351d8;
+  --cos-prio-high: #c42a37;
+  --cos-prio-med: #955800;
+  --cos-prio-low: #1f5bd0;
+  --cos-blocked: #a64808;
+  --cos-rain: #1f6fd0;
+  --cos-danger: #c4243a;
+  --cos-scrim: rgb(22 23 26 / 0.28);
+  --cos-glass: rgb(255 255 255 / 0.72);
+  --cos-glass-line: rgb(22 23 26 / 0.09);
+  --cos-glass-sheen: rgb(255 255 255 / 0.9);
+  --cos-glow: rgb(10 112 96 / 0.07);
+  --cos-shadow-float: 0 16px 40px -12px rgb(22 23 26 / 0.22);
+  --cos-shadow-press: 0 1px 2px rgb(22 23 26 / 0.06);
+  color-scheme: light;
+}
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: var(--cos-canvas);
+  --color-surface: var(--cos-surface);
+  --color-surface-2: var(--cos-surface-2);
+  --color-surface-3: var(--cos-surface-3);
+  --color-line: var(--cos-line);
+  /* Edges that mark a control (inputs, empty checkboxes, outline buttons): 3:1 or better */
+  --color-line-strong: var(--cos-line-control);
+  --color-ink: var(--cos-ink);
+  --color-muted: var(--cos-muted);
+  --color-dim: var(--cos-dim);
+
+  /* The one signal colour. Text on an accent fill is on-accent, never white. */
+  --color-accent: var(--cos-accent);
+  --color-on-accent: var(--cos-on-accent);
+  --color-accent-soft: var(--cos-accent-soft);
+  /* Iris: repeats only */
+  --color-accent-2: var(--cos-iris);
+
+  --color-prio-high: var(--cos-prio-high);
+  --color-prio-med: var(--cos-prio-med);
+  --color-prio-low: var(--cos-prio-low);
+  --color-blocked: var(--cos-blocked);
+  --color-rain: var(--cos-rain); /* dashboard weather only */
+  --color-danger: var(--cos-danger);
+  --color-scrim: var(--cos-scrim);
+
+  --text-meta: 11px;
+  --text-card: 13px;
+
+  --shadow-float: var(--cos-shadow-float);
+  --shadow-press: var(--cos-shadow-press);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 14px;
+    overscroll-behavior-y: none;
+    font-feature-settings: "ss01", "cv11";
+  }
+  button {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    /* 16px stops iOS Safari zooming in on focus */
+    font-size: 16px;
+  }
+  select option {
+    background: var(--cos-surface);
+  }
+  @media (min-width: 768px) {
+    input,
+    textarea,
+    select {
+      font-size: 13px;
+    }
+  }
+}
+
+/* Safe-area helpers for the iPhone home-screen app */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Frosted glass: floating layers only (dock, sheets, drawer, sidebar, command bar, capture). */
+@utility glass {
+  background: var(--cos-glass);
+  border: 1px solid var(--cos-glass-line);
+  box-shadow: inset 0 1px 0 var(--cos-glass-sheen), var(--cos-shadow-float);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+@utility glass-strong {
+  background: var(--cos-glass);
+  border: 1px solid var(--cos-glass-line);
+  box-shadow: inset 0 1px 0 var(--cos-glass-sheen);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* The one soft mint light at the top of the app, so the glass has something to frost. */
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(70% 320px at 18% -40px, var(--cos-glow), transparent 100%),
+    radial-gradient(50% 260px at 92% -60px, var(--cos-glow), transparent 100%);
+  background-repeat: no-repeat;
+}
+
+@keyframes cos-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+}
+@keyframes cos-slide-up {
+  from { transform: translateY(60px); opacity: 0.3; }
+}
+@keyframes cos-fade {
+  from { opacity: 0; }
+}
+@keyframes cos-rise {
+  from { transform: translateY(10px); opacity: 0; }
+}
+@keyframes cos-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes cos-burst {
+  from { transform: scale(0.4); opacity: 0.9; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+@keyframes cos-done-out {
+  to { opacity: 0; transform: translateX(16px) scale(0.98); }
+}
+
+.rise {
+  animation: cos-rise 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.api.tsbuildinfo",
+    "types": ["node"],
+    "noUnusedLocals": false
+  },
+  "include": [".", "../src/lib/capture.ts", "../src/lib/ics.ts", "../src/lib/safeUrl.ts", "../src/lib/recipeLd.ts", "../src/lib/ingredients.ts", "../src/lib/icsWrite.ts"]
+}

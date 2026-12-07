@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Icon concepts</title>
+<style>
+  body { margin: 0; padding: 40px; background: #26282d; font: 500 15px/1.4 -apple-system, system-ui, sans-serif; color: #edeef0; width: 1180px; }
+  h2 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 18px; color: #a3a7af; }
+  .row { display: flex; align-items: flex-end; gap: 36px; padding: 28px 0 36px; border-bottom: 1px solid #3a3d44; }
+  .row:last-child { border: 0; }
+  .sizes { display: flex; align-items: flex-end; gap: 28px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: #a3a7af; }
+  .light { background: #f2f2ee; padding: 14px; border-radius: 14px; display: flex; gap: 18px; align-items: flex-end; }
+  .ios { border-radius: 22.37%; overflow: hidden; display: block; }
+  .tray { background: #e9e9e6; padding: 6px 10px; border-radius: 6px; display: flex; gap: 10px; align-items: center; }
+  .tray.dark { background: #2b2c30; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+// Shared tile: flat graphite with the app's one soft mint glow at the top (no border, no gradient wash).
+function tile(inner) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="g" cx="0.22" cy="-0.04" r="0.75"><stop offset="0" stop-color="#3ee6c1" stop-opacity="0.16"/><stop offset="1" stop-color="#3ee6c1" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#141518"/>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  ${inner}</svg>`;
+}
+const CONCEPTS = [
+  {
+    name: 'A · The checkbox',
+    note: 'The app\'s own checked box: one mint disc, one dark check. Boldest at tiny sizes; reads as "done".',
+    art: `<circle cx="512" cy="512" r="300" fill="#3ee6c1"/>
+      <path d="M372 522 L468 618 L660 418" fill="none" stroke="#04120f" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>`,
+    tray: `<defs><mask id="m"><rect width="1024" height="1024" fill="#fff"/><path d="M325 525 L455 655 L715 385" fill="none" stroke="#000" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><circle cx="512" cy="512" r="400" fill="#000" mask="url(#m)"/>`,
+  },
+  {
+    name: 'B · Check breaking out',
+    note: 'An open ring (an unchecked box) with the check swinging out past it: "getting it done". More motion, a touch busier at 16px.',
+    art: `<circle cx="484" cy="548" r="252" fill="none" stroke="#3ee6c1" stroke-width="74"/>
+      <path d="M352 540 L462 650 L776 300" fill="none" stroke="#141518" stroke-width="170" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M352 540 L462 650 L776 300" fill="none" stroke="#edeef0" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>`,
+    tray: `<defs><mask id="m"><rect width="1024" height="1024" fill="#fff"/><path d="M300 545 L450 695 L850 245" fill="none" stroke="#000" stroke-width="250" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><circle cx="470" cy="560" r="330" fill="none" stroke="#000" stroke-width="110" mask="url(#m)"/><path d="M300 545 L450 695 L850 245" fill="none" stroke="#000" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
+  {
+    name: 'C · Two links',
+    note: 'A nod to the old knot, cut down to two linked rings, no check. Calm and distinctive, but says "connected" more than "done".',
+    art: `<defs><clipPath id="top"><rect x="380" y="250" width="264" height="190"/></clipPath></defs>
+      <circle cx="404" cy="512" r="196" fill="none" stroke="#3ee6c1" stroke-width="76"/>
+      <circle cx="620" cy="512" r="196" fill="none" stroke="#141518" stroke-width="120"/>
+      <circle cx="620" cy="512" r="196" fill="none" stroke="#edeef0" stroke-width="76"/>
+      <g clip-path="url(#top)"><circle cx="404" cy="512" r="196" fill="none" stroke="#141518" stroke-width="120"/><circle cx="404" cy="512" r="196" fill="none" stroke="#3ee6c1" stroke-width="76"/></g>`,
+    tray: `<circle cx="390" cy="512" r="250" fill="none" stroke="#000" stroke-width="100"/><circle cx="634" cy="512" r="250" fill="none" stroke="#000" stroke-width="100"/>`,
+  },
+];
+const out = document.getElementById('out');
+let html = '<h2>App icon concepts</h2><p>Graphite tile with the app\'s soft mint glow. Each shown at home-screen, Dock, list and favicon sizes, plus the Mac menu-bar version.</p>';
+for (const c of CONCEPTS) {
+  const svg = tile(c.art);
+  const url = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  const trayUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">${c.tray}</svg>`);
+  const sizes = [180, 96, 60, 40, 32, 16];
+  html += `<div class="row"><div style="width:250px"><h2>${c.name}</h2><p>${c.note}</p></div><div class="sizes">`
+    + sizes.map(s => `<div class="cell"><img class="ios" src="${url}" width="${s}" height="${s}" alt="">${s}px</div>`).join('')
+    + `<div class="cell"><div class="light"><img class="ios" src="${url}" width="60" height="60" alt=""><img class="ios" src="${url}" width="32" height="32" alt=""></div>on light</div>`
+    + `<div class="cell"><div class="tray"><img src="${trayUrl}" width="18" height="18" alt=""></div><div class="tray dark"><img src="${trayUrl}" width="18" height="18" style="filter:invert(1)" alt=""></div>menu bar</div>`
+    + `</div></div>`;
+}
+out.innerHTML = html;
+</script>
+</body>
+</html>
