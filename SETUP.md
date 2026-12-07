@@ -100,7 +100,7 @@ That's it: the app is fully working. Everything below is optional.
 
 ## 5. Optional: push notifications
 
-The app can send an 8:00 am summary and a Sunday "do your weekly review" nudge.
+The app can send an 8:00 am summary and a Sunday-noon "do your weekly review" nudge.
 
 1. Create a key pair. On any computer with Node.js installed (see step 6.1), run:
    ```
@@ -109,7 +109,7 @@ The app can send an 8:00 am summary and a Sunday "do your weekly review" nudge.
 2. Vercel → Settings → Environment Variables: add `VITE_VAPID_PUBLIC_KEY` (the public key) and `VAPID_PRIVATE_KEY` (the private key, mark **Sensitive**). Redeploy.
 3. In the app: **Settings → Notifications** → turn on for each device you want them on. (iPhone: only works from the Home Screen app, iOS 16.4+.)
 
-**Time zone note:** the database scheduler pings at 12:00 and 13:00 UTC (daily, and again on Sundays for the review nudge), which lands on 8:00 am US Eastern in both summer and winter. For another time zone, ask Claude Code to change the schedule in a new migration.
+**Time zone note:** the database scheduler pings at 12:00 and 13:00 UTC for the morning summary and 16:00 and 17:00 UTC on Sundays for the review nudge, which lands on 8:00 am and 12 noon US Eastern in both summer and winter. For another time zone, ask Claude Code to change the schedule in a new migration.
 
 ---
 

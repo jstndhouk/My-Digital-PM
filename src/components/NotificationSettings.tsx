@@ -95,7 +95,7 @@ export function NotificationSettings() {
       <label className="flex min-h-11 cursor-pointer items-center gap-3 border-t border-line pt-3 md:min-h-8">
         <input type="checkbox" checked={review} onChange={(e) => void toggleReview(e.target.checked)} className="size-4 accent-[var(--color-accent)]" />
         <span>
-          <span className="block text-[14px]">Weekly review reminder, Sundays at 8 am</span>
+          <span className="block text-[14px]">Weekly review reminder, Sundays at 12 noon</span>
           <span className="block text-meta text-muted">Skipped if you’ve already finished this week’s review.</span>
         </span>
       </label>

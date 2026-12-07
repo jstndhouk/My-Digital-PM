@@ -174,6 +174,9 @@ All AI features are optional buttons. Nothing happens automatically.
 - Sharing or multiple users
 - Separate AI Projects surface (now projects inside Tasks)
 
+## Backlog (later MVP)
+- **AI features (Phase 4): deferred, 2026-12-07.** Justin chose to skip them until the app is set up and working day to day. Revisit for a later MVP: Break down, Plan my day, Review summary, and the capture fallback for messy text. They need a separate pay-as-you-go Claude API key kept server-side in Vercel.
+
 ## 11. Open questions
 - Name: keep "Chief of Stuff" for v2?
 - Is a native iPhone wrapper (Capacitor, sideloaded with the Apple developer account) ever worth it, if the PWA still doesn't get used on the phone?
@@ -349,3 +352,6 @@ All AI features are optional buttons. Nothing happens automatically.
 ### Tailored for Justin, 2026-12-07
 - **Removed** the original owner's Monarch flex-budget card, Project LeanNation menu import and Food to Apple Health shortcut (code, `api/nutrition.ts`, settings). Migration 0015 drops their database objects; 0011 and 0014 stay as history.
 - **Notifications at 8 am Eastern:** the morning summary runs daily and the weekly-review nudge on Sundays, both at 8:00. pg_cron pings at 12:00 and 13:00 UTC; the api functions send from the run that lands at 8:xx local (7:45–8:30 for the summary, 7:45–9:00 for the review). The Mac app's native summary also moved to 8:00.
+- **Starter data (migration 0016):** new accounts get the areas Health, Fitness, Meals, Travel, Home and Admin, and Kroger as the first store with its sections in a typical aisle order. The original Follow-ups area is gone; the Follow-ups view works by person, not by area, so nothing depends on it.
+- **Weekly-review nudge moved to Sundays at 12 noon Eastern** (pg_cron 16:00 and 17:00 UTC; sends between 11:45 and 13:00 local).
+- **AI features deferred** to the backlog above.

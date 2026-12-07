@@ -1,7 +1,7 @@
 /*
   POST /api/review-reminder — the Sunday weekly-review nudge.
-  Called by Supabase pg_cron at 12:00 and 13:00 UTC on Sundays with the shared
-  x-cron-secret header; whichever call lands at 8 am in your time zone sends, once,
+  Called by Supabase pg_cron at 16:00 and 17:00 UTC on Sundays with the shared
+  x-cron-secret header; whichever call lands at 12 noon in your time zone sends, once,
   unless this week's review is already finished. ?force=1 (still needs the secret) sends now.
 */
 import { createClient } from '@supabase/supabase-js'
@@ -48,7 +48,7 @@ export async function POST(request: Request): Promise<Response> {
       if (!d.enabled) { skip('disabled'); continue }
       if (d.dow !== 0) { skip('not Sunday'); continue }
       if (d.last_ping === d.today) { skip('already sent'); continue }
-      if (!(d.local_time >= '07:45' && d.local_time < '09:00')) { skip(`local time ${d.local_time}`); continue }
+      if (!(d.local_time >= '11:45' && d.local_time < '13:00')) { skip(`local time ${d.local_time}`); continue }
     }
     const body = d.review
       ? `You’re partway through. Pick up at step ${Math.min(d.review.step, 7) + 1} of 8.`
