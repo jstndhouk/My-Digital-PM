@@ -26,7 +26,6 @@ This is a **shared copy** of someone else's build. Nothing in it is connected to
 | **Weekly review** | A guided Sunday routine: clear the inbox, fix slipped tasks, check projects, plan meals and workouts, reflect. |
 | **Basics** | Recurring tasks, search, archive, 30-day trash, keyboard shortcuts (press `?`), optional push notifications. |
 
-A few features are specific to the original owner and are **optional / hidden until set up**: the Monarch budget card on the dashboard, the Project LeanNation menu import in Meals, and the Apple Health shortcuts. Ignore them, or ask Claude Code to remove them.
 
 ## Where it runs
 

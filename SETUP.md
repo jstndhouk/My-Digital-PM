@@ -100,7 +100,7 @@ That's it: the app is fully working. Everything below is optional.
 
 ## 5. Optional: push notifications
 
-The app can send a 7:30 am summary and a Sunday "do your weekly review" nudge.
+The app can send an 8:00 am summary and a Sunday "do your weekly review" nudge.
 
 1. Create a key pair. On any computer with Node.js installed (see step 6.1), run:
    ```
@@ -109,7 +109,7 @@ The app can send a 7:30 am summary and a Sunday "do your weekly review" nudge.
 2. Vercel → Settings → Environment Variables: add `VITE_VAPID_PUBLIC_KEY` (the public key) and `VAPID_PRIVATE_KEY` (the private key, mark **Sensitive**). Redeploy.
 3. In the app: **Settings → Notifications** → turn on for each device you want them on. (iPhone: only works from the Home Screen app, iOS 16.4+.)
 
-**Time zone note:** the database scheduler pings at 11:30 and 12:30 UTC (and 19:00 and 20:00 UTC on Sundays), which lands on 7:30 am / 3 pm US Eastern in both winter and summer. If you live elsewhere, ask Claude Code to "change the push schedule for my time zone"; it's a small new migration.
+**Time zone note:** the database scheduler pings at 12:00 and 13:00 UTC (daily, and again on Sundays for the review nudge), which lands on 8:00 am US Eastern in both summer and winter. For another time zone, ask Claude Code to change the schedule in a new migration.
 
 ---
 
@@ -148,7 +148,7 @@ Open `.env.local` in Notepad and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_
 | **Siri / Shortcuts capture (iPhone)** | Settings → **Capture keys (Shortcuts and Siri)** → create one, then follow `docs/iphone-shortcut.md`. |
 | **Native Mac app** | Mac only: install Rust (https://rustup.rs) and Xcode Command Line Tools, then `npm run mac:build`. |
 | **Native Windows app** | Not built yet. The installed web app (step 4) covers almost everything. If you want a tray icon and a global Alt+Space capture box, ask Claude Code to "make the Tauri app build for Windows". |
-| **Remove things you won't use** | e.g. "remove the Monarch budget card and the Project LeanNation import". Claude Code will clean up the code. |
+| **Remove things you won't use** | e.g. "remove the Workouts module". Claude Code will clean up the code. |
 
 ---
 

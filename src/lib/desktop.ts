@@ -15,7 +15,7 @@ export async function hideThisWindow() {
 }
 
 /**
- * Native morning summary on the Mac: at 7:30 local time, built from the data already
+ * Native morning summary on the Mac: at 8:00 local time, built from the data already
  * on this computer (so it works offline). Once a day.
  */
 export function startMorningNotifications() {
@@ -24,7 +24,7 @@ export function startMorningNotifications() {
   const check = async () => {
     const now = new Date()
     const hhmm = now.getHours() * 60 + now.getMinutes()
-    if (hhmm < 7 * 60 + 30 || hhmm > 10 * 60) return
+    if (hhmm < 8 * 60 || hhmm > 10 * 60) return
     const t = today()
     if (localStorage.getItem(KEY) === t) return
     if (localStorage.getItem('cos-morning-enabled') === 'false') return

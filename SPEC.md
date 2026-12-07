@@ -345,3 +345,7 @@ All AI features are optional buttons. Nothing happens automatically.
 - **It sends yesterday, once.** Health adds entries up, and a Shortcut can't edit or delete what it logged. So the Shortcut sends a settled day once, and `next: "log"` is only returned for a day that hasn't been sent yet. Running it twice is safe.
   - Changing a day after it's been sent doesn't reach Health.
 - The Shortcut recipe (Get Contents of URL → If next is log → four Log Health Sample actions dated yesterday → POST to mark it sent) is in **Settings → Food to Apple Health**, with the last day sent.
+
+### Tailored for Justin, 2026-12-07
+- **Removed** the original owner's Monarch flex-budget card, Project LeanNation menu import and Food to Apple Health shortcut (code, `api/nutrition.ts`, settings). Migration 0015 drops their database objects; 0011 and 0014 stay as history.
+- **Notifications at 8 am Eastern:** the morning summary runs daily and the weekly-review nudge on Sundays, both at 8:00. pg_cron pings at 12:00 and 13:00 UTC; the api functions send from the run that lands at 8:xx local (7:45–8:30 for the summary, 7:45–9:00 for the review). The Mac app's native summary also moved to 8:00.

@@ -88,14 +88,14 @@ export function NotificationSettings() {
       <label className="flex min-h-11 cursor-pointer items-center gap-3 border-t border-line pt-3 md:min-h-8">
         <input type="checkbox" checked={morning} onChange={(e) => void toggleMorning(e.target.checked)} className="size-4 accent-[var(--color-accent)]" />
         <span>
-          <span className="block text-[14px]">Morning summary at 7:30</span>
+          <span className="block text-[14px]">Morning summary at 8:00</span>
           <span className="block text-meta text-muted">Overdue, today, due dates and follow-ups, sent to every device that’s turned on.</span>
         </span>
       </label>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 border-t border-line pt-3 md:min-h-8">
         <input type="checkbox" checked={review} onChange={(e) => void toggleReview(e.target.checked)} className="size-4 accent-[var(--color-accent)]" />
         <span>
-          <span className="block text-[14px]">Weekly review reminder, Sundays at 3 pm</span>
+          <span className="block text-[14px]">Weekly review reminder, Sundays at 8 am</span>
           <span className="block text-meta text-muted">Skipped if you’ve already finished this week’s review.</span>
         </span>
       </label>

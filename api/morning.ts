@@ -1,7 +1,7 @@
 /*
-  POST /api/morning — the 7:30 morning summary.
-  Called by Supabase pg_cron at 11:30 and 12:30 UTC with the shared x-cron-secret header;
-  whichever call lands at 7:xx in your time zone sends (daylight saving safe), once per day.
+  POST /api/morning — the 8:00 morning summary.
+  Called by Supabase pg_cron at 12:00 and 13:00 UTC with the shared x-cron-secret header;
+  whichever call lands at 8:xx in your time zone sends (daylight saving safe), once per day.
   Add ?force=1 (still needs the secret) to send right now for testing.
 */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
@@ -54,7 +54,7 @@ export async function POST(request: Request): Promise<Response> {
     if (!force) {
       if (!d.enabled) { results.push({ user: d.user_id, skipped: 'disabled' }); continue }
       if (d.last_summary === d.today) { results.push({ user: d.user_id, skipped: 'already sent' }); continue }
-      if (!(d.local_time >= '07:15' && d.local_time < '08:00')) { results.push({ user: d.user_id, skipped: `local time ${d.local_time}` }); continue }
+      if (!(d.local_time >= '07:45' && d.local_time < '08:30')) { results.push({ user: d.user_id, skipped: `local time ${d.local_time}` }); continue }
     }
     results.push(await sendSummary(supabase, secret, d))
   }

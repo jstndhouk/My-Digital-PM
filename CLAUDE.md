@@ -26,14 +26,12 @@ This copy was shared from another person's build. `SETUP.md` explains how to sta
 
 ## Server pieces (Vercel `api/` + Supabase)
 - `api/capture.ts` (edge): Shortcuts/Siri capture. API keys are hashed in `api_keys`; checked by `capture_context` / `capture_insert` (SECURITY DEFINER).
-- `api/push-test.ts`, `api/morning.ts` (Node): Web Push via `web-push` (ESM: use `import * as webpush`). Morning summary is pinged by Supabase **pg_cron** (`ping_morning`, 11:30 and 12:30 UTC) with a shared secret.
+- `api/push-test.ts`, `api/morning.ts` (Node): Web Push via `web-push` (ESM: use `import * as webpush`). Morning summary is pinged by Supabase **pg_cron** (`ping_morning`, 12:00 and 13:00 UTC = 8:00 Eastern) with a shared secret.
 - **Secrets:** `VAPID_PRIVATE_KEY` and `CRON_SECRET` live only in Vercel env (sensitive). `CRON_SECRET` is also in Supabase Vault as `cron_secret`. The public VAPID key is `VITE_VAPID_PUBLIC_KEY`. There is **no service-role key anywhere**; keep it that way (use guarded SECURITY DEFINER functions instead).
-- `api/review-reminder.ts` (Node): Sunday 3 pm weekly-review push, pinged by pg_cron (`ping_review_reminder`, Sundays 19:00 and 20:00 UTC); data via `review_reminder_due` / `review_reminder_mark` (secret-guarded SECURITY DEFINER).
+- `api/review-reminder.ts` (Node): Sunday 8 am weekly-review push, pinged by pg_cron (`ping_review_reminder`, Sundays 12:00 and 13:00 UTC); data via `review_reminder_due` / `review_reminder_mark` (secret-guarded SECURITY DEFINER).
 - `api/workouts.ics.ts` (edge): Apple Calendar feed of planned workouts; `?key=cosf_…` is a separate read-only feed key checked by `workouts_feed` (only its hash is in `settings.prefs.feed_key_hash`). Written by `src/lib/icsWrite.ts`.
-- `api/nutrition.ts` (edge): food to Apple Health. An iPhone Shortcut GETs yesterday's calories/macros (`nutrition_day`) with a capture key, logs them with "Log Health Sample", then POSTs to mark the day sent (`nutrition_mark_sent`, `settings.prefs.health_nutrition_sent`) so nothing is double-counted.
 - `api/recipe-import.ts` (edge): signed-in; fetches a recipe page and returns the schema.org Recipe it embeds (`src/lib/recipeLd.ts`). Link guards for any user-supplied URL live in `src/lib/safeUrl.ts`.
 - `api/calendar.ts` (edge): reads the dashboard's calendar links (`settings.prefs.calendars`) with the user's token and returns expanded events (parser: `src/lib/ics.ts`, ical.js; server-only).
-- **Monarch flex budget:** a claude.ai cloud routine ("Chief of Stuff: Monarch flex budget snapshot", 11:30 + 17:30 UTC) reads Monarch `GetBudget` and calls `budget_put(jsonb)` (owner-only) via the Supabase connector; the dashboard reads `budget_snapshot` (`src/modules/dashboard/budget.ts`).
 - `api/` files can't import from `src/` except the pure `src/lib/capture.ts` / `recurrence.ts` / `ics.ts` / `safeUrl.ts` / `recipeLd.ts` / `ingredients.ts` / `icsWrite.ts` (edge function bundles them). Type-check with `npx tsc -p api/tsconfig.json --noEmit`.
 
 ## Code layout

@@ -52,6 +52,6 @@ if (import.meta.env.DEV && DEMO) {
   )
 }
 
-// The Mac app bundles its files and has no service worker; it does its own 7:30 notification.
+// The Mac app bundles its files and has no service worker; it does its own 8:00 notification.
 if (isDesktop) startMorningNotifications()
 else if (!DEMO) setupPWA()

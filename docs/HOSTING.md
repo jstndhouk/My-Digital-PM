@@ -34,7 +34,7 @@ flowchart LR
   PC & Phone & Mac -- "read/write data directly<br/>(only your rows, enforced by the database)" --> DB
   PC & Phone & Mac -- "sign in" --> Auth
   RT -- "changes pushed live" --> PC & Phone & Mac
-  Cron -- "7:30 am & Sunday pings<br/>(with a shared secret)" --> Fns
+  Cron -- "8 am & Sunday pings<br/>(with a shared secret)" --> Fns
   Fns -- "reads your data" --> DB
   Fns -- "web push notification" --> Phone & PC
 ```
