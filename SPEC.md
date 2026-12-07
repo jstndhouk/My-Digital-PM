@@ -355,3 +355,10 @@ All AI features are optional buttons. Nothing happens automatically.
 - **Starter data (migration 0016):** new accounts get the areas Health, Fitness, Meals, Travel, Home and Admin, and Kroger as the first store with its sections in a typical aisle order. The original Follow-ups area is gone; the Follow-ups view works by person, not by area, so nothing depends on it.
 - **Weekly-review nudge moved to Sundays at 12 noon Eastern** (pg_cron 16:00 and 17:00 UTC; sends between 11:45 and 13:00 local).
 - **AI features deferred** to the backlog above.
+
+### Travel module, added 2026-12-07
+- **Why:** Justin wanted a dedicated place for trips rather than using Projects.
+- **Tables** (migration 0017): `trips` (name, destination, start/end date, notes) and `trip_items` (one row per booking or packing item: `kind` flight / lodging / transport / activity / other / packing, title, date, `HH:MM` time, confirmation #, link, notes, `checked` for packing). Synced like the core tables (optimistic, offline, realtime) and purged from the trash after 30 days.
+- **`/travel`:** trips soonest first with a countdown chip ("In 12 days", "Happening now"), booking count and packing progress; past trips folded away below.
+- **`/travel/:id`:** edit name, destination and dates (setting Leave past Return moves Return along); bookings listed by date and time, tapping one expands it to edit confirmation #, link (only `https://` links are made clickable) and notes; a packing list with tick-off (packed items sink to the bottom), and on an empty list "Start from another trip's packing list".
+- **Not done yet:** trips on the Today screen, the dashboard or the Week view; trip to-dos (use tasks in the Travel area for now).

@@ -10,7 +10,7 @@ import { join } from 'node:path'
 const BASE = process.env.BASE ?? 'http://localhost:5173'
 const OUT = process.argv[2] ?? 'screenshots'
 const CLOCK = process.env.CLOCK ?? '2026-12-01T08:40:00'
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const PORT = 9333
 const STORE = '00000000-0000-4000-8000-0000000000aa'
 
@@ -27,12 +27,16 @@ const SHOTS = [
   ['iphone', 'shopping', `/shopping/${STORE}`],
   ['iphone', 'store-mode', `/shopping/${STORE}/go`],
   ['iphone', 'workouts', '/workouts'],
+  ['iphone', 'travel', '/travel'],
+  ['iphone', 'trip', '/travel/00000000-0000-4000-8000-0000000000bb'],
   ['mac', 'today', '/'],
   ['mac', 'week', '/week'],
   ['mac', 'board', '/board'],
   ['mac', 'meals', '/meals'],
   ['mac', 'shopping', `/shopping/${STORE}`],
   ['mac', 'workouts', '/workouts'],
+  ['mac', 'travel', '/travel'],
+  ['mac', 'trip', '/travel/00000000-0000-4000-8000-0000000000bb'],
   ['mac', 'dashboard', '/dashboard'],
   ['ipad', 'dashboard', '/dashboard'],
 ]

@@ -7,6 +7,7 @@ import {
   IconReview,
   IconMeals,
   IconWorkout,
+  IconTravel,
   IconFolder,
   IconSearch,
   IconSettings,
@@ -25,6 +26,7 @@ const GROUPS = [
   [
     { to: '/meals', label: 'Meals', hint: 'Recipes and the week’s plan', icon: IconMeals },
     { to: '/workouts', label: 'Workouts', hint: 'Plan the week’s training', icon: IconWorkout },
+    { to: '/travel', label: 'Travel', hint: 'Trips, bookings and packing', icon: IconTravel },
     { to: '/review', label: 'Weekly review', hint: 'The Sunday reset', icon: IconReview },
     { to: '/dashboard', label: 'Dashboard', hint: 'The kitchen screen for your iPad', icon: IconDashboard },
   ],

@@ -21,6 +21,7 @@ import {
   IconReview,
   IconMeals,
   IconWorkout,
+  IconTravel,
   IconFolder,
   IconInbox,
   IconMore,
@@ -98,6 +99,8 @@ export function Shell() {
               <Route path="/review" element={<R.Review />} />
               <Route path="/meals" element={<R.Meals />} />
               <Route path="/workouts" element={<R.Workouts />} />
+              <Route path="/travel" element={<R.Travel />} />
+              <Route path="/travel/:id" element={<R.TripDetail />} />
               <Route path="*" element={<R.Today />} />
             </Routes>
           </Suspense>
@@ -149,6 +152,7 @@ const NAV = [
   { to: '/shopping', label: 'Shopping', icon: IconCart },
   { to: '/meals', label: 'Meals', icon: IconMeals },
   { to: '/workouts', label: 'Workouts', icon: IconWorkout },
+  { to: '/travel', label: 'Travel', icon: IconTravel },
 ]
 const NAV2 = [
   { to: '/review', label: 'Weekly review', icon: IconReview },

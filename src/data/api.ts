@@ -5,7 +5,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { fetchTable, getRows, write } from './sync'
-import type { Area, BodyStat, MealSlot, Person, Project, Recipe, Review, ShoppingItem, Store, TableName, Tables, Task, WorkoutDay, WorkoutTemplate } from './types'
+import type { Area, BodyStat, MealSlot, Person, Project, Recipe, Review, ShoppingItem, Store, TableName, Tables, Task, Trip, TripItem, WorkoutDay, WorkoutTemplate } from './types'
 import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns'
 import { today } from '@/lib/dates'
 import { nextOccurrence, parseRule } from '@/lib/recurrence'
@@ -74,6 +74,8 @@ export const DEFAULTS: { [K in TableName]: Omit<Tables[K], 'id' | 'created_at' |
   workout_templates: { name: '', kind: 'other', minutes: null, sort_order: 0 },
   workout_days: { date: '', template_id: null, name: '', kind: 'other', minutes: null, start_time: null, done_at: null, sort_order: 0 },
   body_stats: { date: '', weight: null, body_fat: null, lean_mass: null, muscle_mass: null, source: 'manual' },
+  trips: { name: '', destination: null, start_date: null, end_date: null, notes: null, sort_order: 0 },
+  trip_items: { trip_id: '', kind: 'packing', title: '', date: null, start_time: null, confirmation: null, link: null, notes: null, checked: false, sort_order: 0 },
 }
 
 // ───────────── writes ─────────────
@@ -248,6 +250,24 @@ export const useWorkoutDays = (): WorkoutDay[] => {
   const rows = useLiveRows('workout_days')
   return useMemo(
     () => [...rows].sort((a, b) => a.date.localeCompare(b.date) || (a.start_time ?? '').localeCompare(b.start_time ?? '') || a.sort_order - b.sort_order),
+    [rows],
+  )
+}
+
+/** Trips, soonest first; trips with no dates go last. */
+export const useTrips = (): Trip[] => {
+  const rows = useLiveRows('trips')
+  return useMemo(() => [...rows].sort((a, b) => (a.start_date ?? '9999').localeCompare(b.start_date ?? '9999') || bySort(a, b)), [rows])
+}
+
+/** Every trip's bookings and packing items, by date then time (undated last), then your order. */
+export const useTripItems = (): TripItem[] => {
+  const rows = useLiveRows('trip_items')
+  return useMemo(
+    () =>
+      [...rows].sort(
+        (a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999') || (a.start_time ?? '').localeCompare(b.start_time ?? '') || bySort(a, b),
+      ),
     [rows],
   )
 }

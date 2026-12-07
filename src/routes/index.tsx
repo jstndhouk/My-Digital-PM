@@ -22,6 +22,8 @@ const loaders = {
   Review: () => import('@/modules/review/Review'),
   Meals: () => import('@/modules/meals/Meals'),
   Workouts: () => import('@/modules/workouts/Workouts'),
+  Travel: () => import('@/modules/travel/Travel'),
+  TripDetail: () => import('@/modules/travel/TripDetail'),
   TaskEditor: () => import('@/components/TaskEditor'),
 }
 
@@ -42,6 +44,8 @@ export const Dashboard = lazy(loaders.Dashboard)
 export const Review = lazy(loaders.Review)
 export const Meals = lazy(loaders.Meals)
 export const Workouts = lazy(loaders.Workouts)
+export const Travel = lazy(loaders.Travel)
+export const TripDetail = lazy(loaders.TripDetail)
 export const TaskEditor = lazy(loaders.TaskEditor)
 
 export function preloadRoutes() {

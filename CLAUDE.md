@@ -39,7 +39,7 @@ This copy was shared from another person's build. `SETUP.md` explains how to sta
 - `src/data/` — types, query hooks and mutations per table
 - `src/components/` — shared UI (TaskCard, TaskEditor, Sheet, etc.)
 - `src/routes/` — one file per view, lazy-loaded
-- `src/modules/` — Phase 3 modules. `dashboard/` (kitchen iPad screen, `/dashboard`), `review/` (Weekly Review, `/review`) `meals/` (recipes + weekly plan, `/meals`) and `workouts/` (`/workouts`, plus the Week view row) are built. Modules read/write core data via `src/data/`; they never change core tables' shape.
+- `src/modules/` — Phase 3 modules. `dashboard/` (kitchen iPad screen, `/dashboard`), `review/` (Weekly Review, `/review`) `meals/` (recipes + weekly plan, `/meals`) `workouts/` (`/workouts`, plus the Week view row) and `travel/` (`/travel`, `/travel/:id`) are built. Modules read/write core data via `src/data/`; they never change core tables' shape.
 
 ## Design system: "Graphite + glass" (replaced Midnight glass on 2026-11-28)
 Full system (tokens, components, guidelines) is the "Chief of Stuff" design system artifact; mock-ups are on the "Chief of Stuff Mock-ups" canvas.

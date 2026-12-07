@@ -143,6 +143,16 @@ export function startDemo(queryClient: QueryClient) {
   // ── weigh-ins (two weeks, trending down)
   for (let i = 13; i >= 0; i--) add('body_stats', { date: d(-i), weight: Math.round((186.4 - (13 - i) * 0.21 + ((i * 7) % 5) * 0.15) * 10) / 10 })
 
+  // ── travel
+  const trip = add('trips', { id: '00000000-0000-4000-8000-0000000000bb', name: 'Chicago weekend', destination: 'Chicago, IL', start_date: d(18), end_date: d(20) })
+  add('trip_items', { trip_id: trip.id, kind: 'flight', title: 'Delta 1234 ATL → ORD', date: d(18), start_time: '07:45', confirmation: 'H7K2QP' })
+  add('trip_items', { trip_id: trip.id, kind: 'lodging', title: 'The Hoxton, Fulton Market', date: d(18), start_time: '15:00', confirmation: '88213904' })
+  add('trip_items', { trip_id: trip.id, kind: 'activity', title: 'Architecture river cruise', date: d(19), start_time: '11:00' })
+  add('trip_items', { trip_id: trip.id, kind: 'flight', title: 'Delta 2210 ORD → ATL', date: d(20), start_time: '17:20', confirmation: 'H7K2QP' })
+  for (const [i, x] of ['Warm jacket', 'Phone charger', 'Running shoes', 'Toiletries', 'Book'].entries())
+    add('trip_items', { trip_id: trip.id, kind: 'packing', title: x, checked: i < 2 })
+  add('trips', { name: 'Beach trip', destination: 'Destin, FL', start_date: d(95), end_date: d(101) })
+
   for (const t of Object.keys(DEFAULTS) as TableName[]) queryClient.setQueryData([t], rows[t] ?? [])
 
   queryClient.setQueryData(['prefs'], {

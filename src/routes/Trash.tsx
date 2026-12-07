@@ -19,6 +19,8 @@ const LABEL: Record<TableName, string> = {
   workout_templates: 'Workout template',
   workout_days: 'Planned workout',
   body_stats: 'Weigh-in',
+  trips: 'Trip',
+  trip_items: 'Trip item',
 }
 
 export default function Trash() {
@@ -78,6 +80,8 @@ function TrashList() {
     workout_templates: useTrashed('workout_templates'),
     workout_days: useTrashed('workout_days'),
     body_stats: useTrashed('body_stats'),
+    trips: useTrashed('trips'),
+    trip_items: useTrashed('trip_items'),
   }
   const rows = (Object.keys(lists) as TableName[])
     .flatMap((table) =>

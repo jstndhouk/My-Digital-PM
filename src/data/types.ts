@@ -170,6 +170,29 @@ export interface WorkoutDay extends Base {
   sort_order: number
 }
 
+/** Travel module. */
+export interface Trip extends Base {
+  name: string
+  destination: string | null
+  start_date: ISODate | null
+  end_date: ISODate | null
+  notes: string | null
+  sort_order: number
+}
+export type TripItemKind = 'flight' | 'lodging' | 'transport' | 'activity' | 'other' | 'packing'
+export interface TripItem extends Base {
+  trip_id: string
+  kind: TripItemKind
+  title: string
+  date: ISODate | null
+  start_time: string | null // 'HH:MM' local
+  confirmation: string | null
+  link: string | null
+  notes: string | null
+  checked: boolean // packing: packed
+  sort_order: number
+}
+
 export interface Tables {
   areas: Area
   people: Person
@@ -183,9 +206,11 @@ export interface Tables {
   workout_templates: WorkoutTemplate
   workout_days: WorkoutDay
   body_stats: BodyStat
+  trips: Trip
+  trip_items: TripItem
 }
 export type TableName = keyof Tables
-export const TABLES: TableName[] = ['areas', 'people', 'projects', 'stores', 'tasks', 'shopping_items', 'reviews', 'recipes', 'meal_slots', 'workout_templates', 'workout_days', 'body_stats']
+export const TABLES: TableName[] = ['areas', 'people', 'projects', 'stores', 'tasks', 'shopping_items', 'reviews', 'recipes', 'meal_slots', 'workout_templates', 'workout_days', 'body_stats', 'trips', 'trip_items']
 
 export const STATUS_LABEL: Record<TaskStatus, string> = {
   inbox: 'Inbox',
