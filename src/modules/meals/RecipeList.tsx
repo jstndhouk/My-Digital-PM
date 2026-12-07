@@ -1,16 +1,13 @@
 // The recipe library: search, tag filter, add by typing/pasting or from a website link.
 import clsx from 'clsx'
 import { useMemo, useState } from 'react'
-import { create, update, useRecipes } from '@/data/api'
-import { getRows } from '@/data/sync'
-import { notify } from '@/lib/toast'
+import { useRecipes } from '@/data/api'
 import type { Recipe } from '@/data/types'
 import { Button, Empty, TextInput } from '@/components/ui'
 import { Panel } from '@/components/Panel'
 import { IconX } from '@/components/icons'
 import { supabase } from '@/lib/supabase'
 import { RecipeEditor, type RecipeDraft } from './RecipeEditor'
-import { fetchMenu, planRefresh } from './pln'
 
 export function RecipeList() {
   const recipes = useRecipes()
@@ -39,7 +36,6 @@ export function RecipeList() {
         <Button variant="outline" onClick={() => setLinking(true)}>
           From a link
         </Button>
-        <PlnRefresh />
       </div>
 
       {tags.length > 0 && (
@@ -109,30 +105,6 @@ export function RecipeList() {
         />
       )}
     </div>
-  )
-}
-
-/** Pull in (or refresh) the Project LeanNation menu as recipes. */
-function PlnRefresh() {
-  const [busy, setBusy] = useState(false)
-  async function run() {
-    setBusy(true)
-    try {
-      const c = planRefresh(await fetchMenu(), getRows('recipes'))
-      for (const r of c.add) create('recipes', r)
-      for (const u of c.update) update('recipes', u.id, u.patch)
-      const parts = [c.add.length && `added ${c.add.length}`, c.update.length && `updated ${c.update.length}`].filter(Boolean)
-      notify(parts.length ? `Project LeanNation: ${parts.join(', ')}` : 'Project LeanNation menu is up to date')
-    } catch (e) {
-      notify((e as Error).message)
-    } finally {
-      setBusy(false)
-    }
-  }
-  return (
-    <Button variant="outline" disabled={busy} onClick={() => void run()}>
-      {busy ? 'Getting menu…' : 'Project LeanNation menu'}
-    </Button>
   )
 }
 

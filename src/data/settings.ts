@@ -25,8 +25,6 @@ export interface Prefs {
   feed_key_created?: string | null
   /** Daily macro targets in grams (Meals plan shows totals against them). */
   macro_targets?: { protein: number; carbs: number; fat: number } | null
-  /** Days the Health Shortcut has logged (newest first, set by /api/nutrition). */
-  health_nutrition_sent?: string[]
   [k: string]: unknown
 }
 

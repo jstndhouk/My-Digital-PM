@@ -13,7 +13,6 @@ import { PRIORITY_RING } from '@/components/TaskCard'
 import { IconCheck, IconCloudOff, IconX } from '@/components/icons'
 import { parseDate, toISODate } from '@/lib/dates'
 import { forceDark } from '@/lib/theme'
-import { FlexBudget } from './FlexBudget'
 import { Timeline } from './Timeline'
 import { useCalendar, type CalEvent } from './calendar'
 import { isNight, useDailyReload, useFitHeight, useOnline, useWakeLock } from './kitchen'
@@ -63,7 +62,7 @@ export default function Dashboard() {
   const [peek, setPeek] = useState(false)
   useWakeLock()
   useDailyReload(now)
-  // Busy days (Next line, meals, rain, budget, a long quote) shrink the clock and quote to fit.
+  // Busy days (Next line, meals, rain, a long quote) shrink the clock and quote to fit.
   const left = useRef<HTMLElement>(null)
   useFitHeight(left, 0.7)
   useEffect(() => {
@@ -128,7 +127,6 @@ export default function Dashboard() {
             <NextUp data={calendar.data} now={now} />
             <MealsToday now={now} />
             <RainTip weather={weather.weather} now={now} />
-            <FlexBudget now={now} />
 
             <figure className="mt-auto max-w-[44ch] pt-[calc(24px*var(--fit,1))]">
               <blockquote className="font-serif text-[length:calc(clamp(20px,2.3vw,30px)*var(--fit,1))] leading-[1.3] text-ink/85 italic">

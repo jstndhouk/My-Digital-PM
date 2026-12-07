@@ -11,7 +11,6 @@ import { setPassword, signOut } from '@/lib/auth'
 import { useDraftField } from '@/lib/hooks'
 import { setThemePref, useThemePref } from '@/lib/theme'
 import { DashboardSettings } from '@/modules/dashboard/DashboardSettings'
-import { HealthSettings } from '@/modules/meals/HealthSettings'
 import { FeedSettings } from '@/modules/workouts/FeedSettings'
 import { InlineAdd } from './Inbox'
 
@@ -98,9 +97,6 @@ export default function Settings() {
 
       <SectionHeader title="Workouts in Apple Calendar" />
       <FeedSettings />
-
-      <SectionHeader title="Food to Apple Health" />
-      <HealthSettings />
 
       <SectionHeader title="This device" />
       <div className="flex flex-wrap gap-2">

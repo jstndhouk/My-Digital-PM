@@ -151,7 +151,7 @@ export function startDemo(queryClient: QueryClient) {
     calendars: [{ url: 'demo' }],
   })
 
-  // ── kitchen dashboard: calendar, weather, budget
+  // ── kitchen dashboard: calendar, weather
   const at = (off: number, h: number, m = 0) => {
     const x = parseISO(d(off))
     x.setHours(h, m, 0, 0)
@@ -189,18 +189,6 @@ export function startDemo(queryClient: QueryClient) {
     current: { time: `${today}T08:00`, temperature_2m: 38, weather_code: 2, is_day: 1 },
     hourly: { time: hours, temperature_2m: temps, precipitation_probability: rain, weather_code: codes },
     daily: { time: [d(0), d(1)], sunrise: [`${d(0)}T07:04`, `${d(1)}T07:05`], sunset: [`${d(0)}T16:36`, `${d(1)}T16:36`], temperature_2m_max: [48, 50], temperature_2m_min: [31, 33] },
-  })
-  queryClient.setQueryData(['budget'], {
-    data: {
-      month: today.slice(0, 7),
-      flex: { budget: 2400, spent: 380 },
-      categories: [
-        { name: 'Groceries', budget: 800, spent: 145 },
-        { name: 'Restaurants', budget: 400, spent: 92 },
-        { name: 'Shopping', budget: 500, spent: 143 },
-      ],
-    },
-    updated_at: ts,
   })
 }
 
