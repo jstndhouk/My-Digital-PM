@@ -61,7 +61,7 @@ Full system (tokens, components, guidelines) is the "Chief of Stuff" design syst
 - Main JS bundle <250 KB gzipped; routes lazy-loaded. Check with `npm run build`.
 
 ## Demo mode and screenshots
-- `?demo` on the dev server (`src/dev/flag.ts`, `src/dev/demo.ts`): made-up data, no sign-in, no network, nothing saved; dev-only, not in the production build.
+- `npm run demo` (or `?demo` on the dev server; works with no `.env.local`) (`src/dev/flag.ts`, `src/dev/demo.ts`): made-up data, no sign-in, no network, nothing saved; dev-only, not in the production build.
 - `node scripts/screenshots.mjs [outDir]` (dev server running) saves iPhone, Mac and iPad PNGs at retina size to `screenshots/` (gitignored). `ONLY=iphone,mac-week` limits it; `CLOCK=` sets the fake time.
 
 ## Git
